@@ -42,8 +42,8 @@ const years = ["1st Year", "2nd Year", "3rd Year", "4th Year", "Postgrad"];
 
 interface FieldProps {
   label: string;
-  error?: string;
-  valid?: boolean;
+  error?: string | undefined;
+  valid?: boolean | undefined;
   children: React.ReactNode;
   htmlFor: string;
 }
@@ -80,7 +80,7 @@ function FloatingInput({
 }: React.InputHTMLAttributes<HTMLInputElement> & {
   id: string;
   label: string;
-  error?: string;
+  error?: string | undefined;
   registration: object;
 }) {
   return (
