@@ -101,7 +101,7 @@ const fallbackTitles = [
 export function getChallenge(day: number): Challenge {
   const c = curated[day];
   if (c) return { day, ...c };
-  const f = fallbackTitles[(day - 1) % fallbackTitles.length];
+  const f = fallbackTitles[(day - 1) % fallbackTitles.length]!;
   return {
     day,
     title: f.title,
