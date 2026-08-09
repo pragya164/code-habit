@@ -95,9 +95,13 @@ export function Hero() {
 
       {/* dashboard preview */}
       <motion.div
-        initial={reduce ? undefined : { opacity: 0, y: 60 }}
-        animate={reduce ? undefined : { opacity: 1, y: 0 }}
-        transition={{ duration: 0.9, delay: 0.45, ease: [0.22, 1, 0.36, 1] }}
+        {...(reduce
+          ? {}
+          : {
+              initial: { opacity: 0, y: 60 },
+              animate: { opacity: 1, y: 0 },
+              transition: { duration: 0.9, delay: 0.45, ease: [0.22, 1, 0.36, 1] as const },
+            })}
         className="relative mt-14 px-5"
       >
         <div className="animate-float-slow">
